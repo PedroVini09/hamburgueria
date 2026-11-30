@@ -35,6 +35,10 @@ Abra http://localhost:3010
 - `public/img/banner.jpg` + `public/style.css`: o banner agora usa essa foto, com uma camada escura por cima para o texto ficar legível.
 - Correção: `campoObservacao.ariaValueMax` era um erro de digitação; o certo é `campoObservacao.value`.
 
+## GitHub Pages
+- O Pages só serve arquivos estáticos (não roda o `server.js`), então `public/app.js` agora salva o carrinho no SQLite quando o servidor existe e no `localStorage` do navegador quando não existe.
+- `.github/workflows/pages.yml`: publica a pasta `public/` no Pages sempre que a `main` é atualizada.
+
 ## 3) Bônus: pedido pelo WhatsApp
 - `app.js`: constante `WHATSAPP_NUMERO` no topo (só dígitos, com 55 + DDD). Troque pelo número da loja.
 - `app.js`: "Finalizar pedido" monta a mensagem (quantidade, produto, valor, total) e abre `wa.me` com ela.

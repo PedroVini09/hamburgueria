@@ -305,23 +305,49 @@ document.getElementById("btn-finalizar").addEventListener("click", () => {
     atualizarCarrinho();
 });
 
-// SALVAR CARRINHO NO NAVEGADOR
+// ONDE O CARRINHO É SALVO
+// Com o servidor (node server.js): no SQLite. Sem servidor (GitHub Pages): no navegador (localStorage).
+let usaServidor = true;
+
+// SALVAR CARRINHO
 async function salvarCarrinho() {
-    await fetch("/api/carrinho", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(carrinho)
-    })
+    if (usaServidor) {
+        try {
+            const resposta = await fetch("api/carrinho", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(carrinho)
+            });
+            if (resposta.ok) return;
+        } catch (erro) {
+            // sem servidor: cai para o localStorage abaixo
+        }
+        usaServidor = false;
+        avisoStorage.textContent = "Salvando no navegador (localStorage)";
+    }
+
+    try {
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    } catch (erro) {
+        console.error("Não foi possível salvar o carrinho", erro);
+    }
 }
 
 // CARREGAR CARRINHO SALVO
 async function carregarCarrinho() {
     try {
-        const respota = await fetch("/api/carrinho")
-        carrinho = await respota.json()
-        avisoStorage.textContent = "Salvando no SQLite (hamburgueria.db)"
+        const resposta = await fetch("api/carrinho");
+        if (!resposta.ok) throw new Error("sem servidor");
+        carrinho = await resposta.json();
+        avisoStorage.textContent = "Salvando no SQLite (hamburgueria.db)";
     } catch (erro) {
-        console.error("Erro ao carregar o carrinho", erro)
+        usaServidor = false;
+        avisoStorage.textContent = "Salvando no navegador (localStorage)";
+        try {
+            carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+        } catch (erro2) {
+            carrinho = [];
+        }
     }
 }
 
