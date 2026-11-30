@@ -292,13 +292,15 @@ document.getElementById("btn-finalizar").addEventListener("click", () => {
 
     mensagem += `\n*Total: ${formatarPreco(valorTotal)}*`;
 
-    const observacao = campoObservacao.ariaValueMax.trim();
-    if(observacao){
-        mensagem += `\nObservação: ${observacao}`;  
+    const observacao = campoObservacao.value.trim();
+    if (observacao) {
+        mensagem += `\nObservação: ${observacao}`;
     }
+
     const link = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     window.open(link, "_blank");
 
+    campoObservacao.value = "";
     carrinho = [];
     atualizarCarrinho();
 });
