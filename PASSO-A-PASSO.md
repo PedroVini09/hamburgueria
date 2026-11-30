@@ -23,6 +23,10 @@ Abra http://localhost:3010
 - `server.js`: banco renomeado para `hamburgueria.db` e mensagem do servidor atualizada.
 - `.gitignore`: ignora `node_modules/` e `*.db`.
 
+## Ajustes depois da revisão
+- `public/`: `index.html`, `app.js` e `style.css` foram para essa pasta, e o servidor só serve ela (antes dava para baixar `server.js` e o banco).
+- `server.js`: o `PUT /api/carrinho` agora confere o corpo e responde 400 se vier algo inválido, em vez de dar erro 500.
+
 ## 3) Bônus: pedido pelo WhatsApp
 - `app.js`: constante `WHATSAPP_NUMERO` no topo (só dígitos, com 55 + DDD). **Hoje é um número de exemplo.**
 - `app.js`: "Finalizar pedido" monta a mensagem (quantidade, produto, valor, total) e abre `wa.me` com ela.
