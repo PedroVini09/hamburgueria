@@ -133,6 +133,11 @@ body {
 
 .modal-img {
     width: 100%;
+}
+
+img.modal-foto {
+    display: block;
+    width: 100%;
     height: 260px;
     object-fit: cover;
 }
@@ -191,6 +196,7 @@ body {
     height: 60px;
     object-fit: cover;
     border-radius: 12px;
+    flex-shrink: 0;
 }
 
 .carrinho-rodape {
@@ -214,7 +220,7 @@ body {
     background: linear-gradient(135deg, #ffe3a3, var(--mostarda));
 }
 
-.emoji-img.modal-img {
+.emoji-img.modal-foto {
     height: 260px;
     font-size: 8rem;
     border-radius: 0;

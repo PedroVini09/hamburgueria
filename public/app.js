@@ -1,17 +1,17 @@
 // NÚMERO DO WHATSAPP DA LOJA 
 const WHATSAPP_NUMERO = "558387064828";
 
-// LISTA DE PRODUTOS (imagem = emoji provisório; troque por foto depois)
+// LISTA DE PRODUTOS (imagem = caminho da foto em public/img; se for só um emoji, mostra o emoji)
 const produtos = [
-    { id: 1, nome: "Clássico Brasa", descricao: "Pão brioche, blend 150g, queijo prato, alface e tomate.", preco: 22.0, imagem: "🍔" },
-    { id: 2, nome: "Cheese Bacon", descricao: "Blend 150g, cheddar cremoso e bacon crocante.", preco: 28.0, imagem: "🥓" },
-    { id: 3, nome: "Duplo Smash", descricao: "Dois smashes de 80g, queijo derretido e molho da casa.", preco: 32.0, imagem: "🧀" },
-    { id: 4, nome: "Frango Crocante", descricao: "Filé de frango empanado, maionese e salada.", preco: 26.0, imagem: "🍗" },
-    { id: 5, nome: "Batata Frita", descricao: "Porção individual, sequinha e bem temperada.", preco: 14.0, imagem: "🍟" },
-    { id: 6, nome: "Onion Rings", descricao: "Anéis de cebola empanados com molho barbecue.", preco: 16.0, imagem: "🧅" },
-    { id: 7, nome: "Refrigerante Lata", descricao: "Lata 350ml bem gelada.", preco: 7.0, imagem: "🥤" },
-    { id: 8, nome: "Milkshake", descricao: "400ml de sorvete batido com calda de chocolate.", preco: 18.0, imagem: "🥛" },
-    { id: 9, nome: "Cachorro Quente", descricao: "Pão artesanal,salsicha no molho encorpado,creme de milho,queijo derretido.", preco: 20.0, imagem: "🌭" },
+    { id: 1, nome: "Clássico Brasa", descricao: "Pão brioche, blend 150g, queijo prato, alface e tomate.", preco: 22.0, imagem: "img/classico.jpg" },
+    { id: 2, nome: "Cheese Bacon", descricao: "Blend 150g, cheddar cremoso e bacon crocante.", preco: 28.0, imagem: "img/cheese-bacon.jpg" },
+    { id: 3, nome: "Duplo Smash", descricao: "Dois smashes de 80g, queijo derretido e molho da casa.", preco: 32.0, imagem: "img/duplo-smash.jpg" },
+    { id: 4, nome: "Frango Crocante", descricao: "Filé de frango empanado, maionese e salada.", preco: 26.0, imagem: "img/frango-crocante.jpg" },
+    { id: 5, nome: "Batata Frita", descricao: "Porção individual, sequinha e bem temperada.", preco: 14.0, imagem: "img/batata-frita.jpg" },
+    { id: 6, nome: "Onion Rings", descricao: "Anéis de cebola empanados com molho barbecue.", preco: 16.0, imagem: "img/onion-rings.jpg" },
+    { id: 7, nome: "Refrigerante Lata", descricao: "Lata 350ml bem gelada.", preco: 7.0, imagem: "img/refrigerante.jpg" },
+    { id: 8, nome: "Milkshake", descricao: "400ml de sorvete batido com calda de chocolate.", preco: 18.0, imagem: "img/milkshake.jpg" },
+    { id: 9, nome: "Cachorro Quente", descricao: "Pão artesanal,salsicha no molho encorpado,creme de milho,queijo derretido.", preco: 20.0, imagem: "img/cachorro-quente.jpg" },
 ];
 
 // VARIÁVEIS DO SISTEMA
@@ -42,6 +42,14 @@ const modal = new bootstrap.Modal(
     document.getElementById("modalProduto")
 );
 
+// MOSTRAR FOTO (se for caminho de arquivo) OU EMOJI
+function htmlImagem(imagem, nome, classe) {
+    if (imagem.includes("/")) {
+        return `<img class="${classe}" src="${imagem}" alt="${nome}">`;
+    }
+    return `<div class="emoji-img ${classe}" role="img" aria-label="${nome}">${imagem}</div>`;
+}
+
 // FORMATAR PREÇOS
 function formatarPreco(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -60,7 +68,7 @@ function renderizarProdutos() {
                 <div class="card card-cafe h-100" onclick="abrirModal(${produto.id})">
                 
 
-                    <div class="emoji-img card-img-top" role="img" aria-label="${produto.nome}">${produto.imagem}</div>
+                    ${htmlImagem(produto.imagem, produto.nome, "card-img-top")}
 
                     <div class="card-body">
                         <h5 class="card-title">${produto.nome}</h5>
@@ -91,8 +99,7 @@ function abrirModal(id) {
 
     quantidade = 1;
 
-    modalImagem.textContent = produtoSelecionado.imagem;
-    modalImagem.setAttribute("aria-label", produtoSelecionado.nome);
+    modalImagem.innerHTML = htmlImagem(produtoSelecionado.imagem, produtoSelecionado.nome, "modal-foto");
     modalNome.textContent = produtoSelecionado.nome;
     modalDescricao.textContent = produtoSelecionado.descricao;
     modalPreco.textContent = formatarPreco(produtoSelecionado.preco);
@@ -200,7 +207,7 @@ function renderizarCarrinho() {
         itensCarrinho.innerHTML += `
             <li class="item-carrinho">
 
-                <div class="emoji-img emoji-mini" role="img" aria-label="${item.nome}">${item.imagem}</div>
+                ${htmlImagem(item.imagem, item.nome, "emoji-mini")}
 
                 <div class="flex-grow-1">
                     <strong>${item.nome}</strong>
