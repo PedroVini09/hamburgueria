@@ -46,8 +46,8 @@ body {
 .banner {
     padding: 90px 0;
     color: var(--branco);
-    background: radial-gradient(circle at 80% 20%, rgba(247, 179, 43, 0.35), transparent 45%),
-        linear-gradient(135deg, #231815 0%, #5a1a14 100%);
+    background: linear-gradient(90deg, rgba(35, 24, 21, 0.9) 0%, rgba(35, 24, 21, 0.65) 55%, rgba(90, 26, 20, 0.5) 100%),
+        url("img/banner.jpg") center / cover;
 }
 
 .banner .tag {

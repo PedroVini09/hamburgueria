@@ -32,6 +32,7 @@ Abra http://localhost:3010
 - `public/img/`: fotos dos 9 produtos, com nomes simples; a foto da batata foi reduzida (777 KB → 120 KB).
 - `public/app.js`: a função `htmlImagem` mostra a foto quando `imagem` é um caminho (ex.: `img/classico.jpg`) e o emoji quando não é.
 - `public/index.html`: o campo de observação ficou acima da linha do Total.
+- `public/img/banner.jpg` + `public/style.css`: o banner agora usa essa foto, com uma camada escura por cima para o texto ficar legível.
 - Correção: `campoObservacao.ariaValueMax` era um erro de digitação; o certo é `campoObservacao.value`.
 
 ## 3) Bônus: pedido pelo WhatsApp
