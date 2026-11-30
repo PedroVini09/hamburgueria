@@ -1,5 +1,5 @@
-// NÚMERO DO WHATSAPP DA LOJA (só dígitos: 55 + DDD + número) -- TROQUE PELO NÚMERO REAL
-const WHATSAPP_NUMERO = "5511999999999";
+// NÚMERO DO WHATSAPP DA LOJA 
+const WHATSAPP_NUMERO = "558387064828";
 
 // LISTA DE PRODUTOS (imagem = emoji provisório; troque por foto depois)
 const produtos = [
@@ -11,6 +11,7 @@ const produtos = [
     { id: 6, nome: "Onion Rings", descricao: "Anéis de cebola empanados com molho barbecue.", preco: 16.0, imagem: "🧅" },
     { id: 7, nome: "Refrigerante Lata", descricao: "Lata 350ml bem gelada.", preco: 7.0, imagem: "🥤" },
     { id: 8, nome: "Milkshake", descricao: "400ml de sorvete batido com calda de chocolate.", preco: 18.0, imagem: "🥛" },
+    { id: 9, nome: "Cachorro Quente", descricao: "Pão artesanal,salsicha no molho encorpado,creme de milho,queijo derretido.", preco: 20.0, imagem: "🌭" },
 ];
 
 // VARIÁVEIS DO SISTEMA
@@ -24,6 +25,7 @@ const itensCarrinho = document.querySelector("#carrinho .offcanvas-body ul");
 const contador = document.getElementById("contador");
 const total = document.getElementById("total");
 const avisoStorage = document.getElementById("aviso-storage");
+const campoObservacao = document.getElementById("observacao");
 
 const modalImagem = document.getElementById("modal-image");
 const modalNome = document.getElementById("modal-nome");
@@ -206,6 +208,10 @@ function renderizarCarrinho() {
                     <div class="text-muted small">
                         ${formatarPreco(item.preco)}
                     </div>
+
+                    <div class="fw-bold small">
+                        ${formatarPreco(item.preco * item.quantidade)}
+                    </div>    
                 </div>
 
                 <div class="quantidade">
@@ -279,6 +285,10 @@ document.getElementById("btn-finalizar").addEventListener("click", () => {
 
     mensagem += `\n*Total: ${formatarPreco(valorTotal)}*`;
 
+    const observacao = campoObservacao.ariaValueMax.trim();
+    if(observacao){
+        mensagem += `\nObservação: ${observacao}`;  
+    }
     const link = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     window.open(link, "_blank");
 
