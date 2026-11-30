@@ -1,61 +1,16 @@
-// LISTA DE PRODUTOS
+// NÚMERO DO WHATSAPP DA LOJA (só dígitos: 55 + DDD + número) -- TROQUE PELO NÚMERO REAL
+const WHATSAPP_NUMERO = "5511999999999";
+
+// LISTA DE PRODUTOS (imagem = emoji provisório; troque por foto depois)
 const produtos = [
-    {
-        id: 1,
-        nome: "Espresso",
-        descricao: "Café curto e intenso, extraído na hora.",
-        preco: 6.5,
-        imagem: "https://images.pexels.com/photos/38523136/pexels-photo-38523136.jpeg",
-    },
-    {
-        id: 2,
-        nome: "Cappuccino",
-        descricao: "Espresso, leite vaporizado e espuma cremosa.",
-        preco: 12.0,
-        imagem: "https://images.pexels.com/photos/39537967/pexels-photo-39537967.jpeg",
-    },
-    {
-        id: 3,
-        nome: "Latte",
-        descricao: "Bastante leite, um toque de café e arte na xícara.",
-        preco: 11.0,
-        imagem: "https://images.pexels.com/photos/16628466/pexels-photo-16628466.jpeg",
-    },
-    {
-        id: 4,
-        nome: "Café Gelado",
-        descricao: "Café coado gelado servido com cubos de gelo, vindos da Noruega.",
-        preco: 10.5,
-        imagem: "https://images.pexels.com/photos/18142624/pexels-photo-18142624.jpeg",
-    },
-    {
-        id: 5,
-        nome: "Mocha",
-        descricao: "Espresso com chocolate e leite vaporizado.",
-        preco: 13.5,
-        imagem: "https://images.pexels.com/photos/20066366/pexels-photo-20066366.jpeg",
-    },
-    {
-        id: 6,
-        nome: "Café Coado",
-        descricao: "O clássico passado no filtro, suave e aromático.",
-        preco: 7.0,
-        imagem: "https://images.pexels.com/photos/36643347/pexels-photo-36643347.jpeg",
-    },
-    {
-        id: 7,
-        nome: "Suco de Caju",
-        descricao: "Caju colhido na hora, no quintal da loja.",
-        preco: 25.0,
-        imagem: "https://images.pexels.com/photos/15141036/pexels-photo-15141036.jpeg",
-    },
-    {
-        id: 8,
-        nome: "Suco de Manga",
-        descricao: "Suco feito com mangas selecionadas a dedo do chão do vizinho.",
-        preco: 35.0,
-        imagem: "https://images.pexels.com/photos/4955264/pexels-photo-4955264.jpeg",
-    },
+    { id: 1, nome: "Clássico Brasa", descricao: "Pão brioche, blend 150g, queijo prato, alface e tomate.", preco: 22.0, imagem: "🍔" },
+    { id: 2, nome: "Cheese Bacon", descricao: "Blend 150g, cheddar cremoso e bacon crocante.", preco: 28.0, imagem: "🥓" },
+    { id: 3, nome: "Duplo Smash", descricao: "Dois smashes de 80g, queijo derretido e molho da casa.", preco: 32.0, imagem: "🧀" },
+    { id: 4, nome: "Frango Crocante", descricao: "Filé de frango empanado, maionese e salada.", preco: 26.0, imagem: "🍗" },
+    { id: 5, nome: "Batata Frita", descricao: "Porção individual, sequinha e bem temperada.", preco: 14.0, imagem: "🍟" },
+    { id: 6, nome: "Onion Rings", descricao: "Anéis de cebola empanados com molho barbecue.", preco: 16.0, imagem: "🧅" },
+    { id: 7, nome: "Refrigerante Lata", descricao: "Lata 350ml bem gelada.", preco: 7.0, imagem: "🥤" },
+    { id: 8, nome: "Milkshake", descricao: "400ml de sorvete batido com calda de chocolate.", preco: 18.0, imagem: "🥛" },
 ];
 
 // VARIÁVEIS DO SISTEMA
@@ -70,7 +25,7 @@ const contador = document.getElementById("contador");
 const total = document.getElementById("total");
 const avisoStorage = document.getElementById("aviso-storage");
 
-const modalImagem = document.getElementById("modal-imagem");
+const modalImagem = document.getElementById("modal-image");
 const modalNome = document.getElementById("modal-nome");
 const modalDescricao = document.getElementById("modal-descricao");
 const modalPreco = document.getElementById("modal-preco");
@@ -103,11 +58,7 @@ function renderizarProdutos() {
                 <div class="card card-cafe h-100" onclick="abrirModal(${produto.id})">
                 
 
-                    <img
-                        class="card-img-top"
-                        src="${produto.imagem}"
-                        alt="${produto.descricao}"
-                    >
+                    <div class="emoji-img card-img-top" role="img" aria-label="${produto.nome}">${produto.imagem}</div>
 
                     <div class="card-body">
                         <h5 class="card-title">${produto.nome}</h5>
@@ -138,8 +89,8 @@ function abrirModal(id) {
 
     quantidade = 1;
 
-    modalImagem.src = produtoSelecionado.imagem;
-    modalImagem.alt = produtoSelecionado.nome;
+    modalImagem.textContent = produtoSelecionado.imagem;
+    modalImagem.setAttribute("aria-label", produtoSelecionado.nome);
     modalNome.textContent = produtoSelecionado.nome;
     modalDescricao.textContent = produtoSelecionado.descricao;
     modalPreco.textContent = formatarPreco(produtoSelecionado.preco);
@@ -247,7 +198,7 @@ function renderizarCarrinho() {
         itensCarrinho.innerHTML += `
             <li class="item-carrinho">
 
-                <img src="${item.imagem}" alt="${item.nome}">
+                <div class="emoji-img emoji-mini" role="img" aria-label="${item.nome}">${item.imagem}</div>
 
                 <div class="flex-grow-1">
                     <strong>${item.nome}</strong>
@@ -310,14 +261,26 @@ document.getElementById("btn-limpar").addEventListener("click", () => {
     atualizarCarrinho();
 });
 
-// FINALIZAR PEDIDO
+// FINALIZAR PEDIDO: monta a mensagem e abre o WhatsApp
 document.getElementById("btn-finalizar").addEventListener("click", () => {
     if (carrinho.length === 0) {
         alert("Adicione algum produto antes de finalizar!");
         return;
     }
 
-    alert("Pedido realizado com sucesso!");
+    let mensagem = "Olá! Quero fazer um pedido:\n\n";
+    let valorTotal = 0;
+
+    carrinho.forEach((item) => {
+        const subtotal = item.preco * item.quantidade;
+        valorTotal += subtotal;
+        mensagem += `${item.quantidade}x ${item.nome} - ${formatarPreco(subtotal)}\n`;
+    });
+
+    mensagem += `\n*Total: ${formatarPreco(valorTotal)}*`;
+
+    const link = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+    window.open(link, "_blank");
 
     carrinho = [];
     atualizarCarrinho();
@@ -337,7 +300,7 @@ async function carregarCarrinho() {
     try {
         const respota = await fetch("/api/carrinho")
         carrinho = await respota.json()
-        avisoStorage.textContent = "Salvando no SQLite (cafe.db)"
+        avisoStorage.textContent = "Salvando no SQLite (hamburgueria.db)"
     } catch (erro) {
         console.error("Erro ao carregar o carrinho", erro)
     }

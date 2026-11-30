@@ -7,7 +7,7 @@ const app = express()
 app.use(express.json())
 app.use(express.static(__dirname))
 
-const db = new DatabaseSync("cafe.db")
+const db = new DatabaseSync("hamburgueria.db")
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS carrinho(
@@ -42,5 +42,5 @@ app.listen(PORTA, (erro) => {
         console.error(`Não foi possivel iniciar na porta ${PORTA}: ${erro.message}`)
         return
     }
-    console.log(`Café Aroma rodando em http://localhost:${PORTA}`)
+    console.log(`Burger Brasa rodando em http://localhost:${PORTA}`)
 })

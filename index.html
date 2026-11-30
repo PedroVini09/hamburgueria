@@ -15,7 +15,7 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <title>Cafeteria Aroma</title>
+    <title>Burger Brasa</title>
 </head>
 
 <body>
@@ -23,7 +23,7 @@
     <nav class="navbar sticky-top">
         <div class="container">
             <a href="#" class="navbar-brand">
-                <i class="bi bi-cup-hot-fill"></i> Café Aroma
+                <i class="bi bi-fire"></i> Burger Brasa
             </a>
             <button class="btn btn-carrinho" data-bs-toggle="offcanvas" data-bs-target="#carrinho">
                 <i class="bi bi-bag"></i>
@@ -34,25 +34,25 @@
 
     <header class="banner">
         <div class="container">
-            <span class="tag">Torra artesanal</span>
-            <h1>O café perfeito<br>para o seu dia</h1>
-            <p>Escolha sua bebida favorita e monte o seu pedido.</p>
-            <a href="#cardapio" class="btn btn-cafe">Ver cardápio.</a>
+            <span class="tag">Feito na chapa</span>
+            <h1>O hambúrguer perfeito<br>para a sua fome</h1>
+            <p>Escolha seus lanches e peça pelo WhatsApp.</p>
+            <a href="#cardapio" class="btn btn-brasa">Ver cardápio</a>
         </div>
     </header>
 
     <main id="cardapio" class="container py-5">
-        <h2 class="titulo-secao">Nosso <span class="espaco">car</span>dápio</h2>
+        <h2 class="titulo-secao">Nosso cardápio</h2>
         <div id="lista-produtos" class="row g-4">
 
         </div>
     </main>
 
-    <div class="modal fade" id="modalProduto" tabindex="1">
+    <div class="modal fade" id="modalProduto" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <img id="modal-image" src="" alt="" class="modal-img">
-                <button type="button" class="btn-close btn-fechar"></button>
+                <div id="modal-image" class="emoji-img modal-img" role="img" aria-label=""></div>
+                <button type="button" class="btn-close btn-fechar" data-bs-dismiss="modal" aria-label="Fechar"></button>
 
                 <div class="modal-body">
                     <h3 id="modal-nome"></h3>
@@ -72,7 +72,7 @@
                     <button id="btn-remover" class="btn btn-outline-danger">
                         <i class="bi bi-trash"></i>
                     </button>
-                    <button id="btn-adicionar" class="btn btn-cafe flex-grow-1">Adicionar ao carrinho</button>
+                    <button id="btn-adicionar" class="btn btn-brasa flex-grow-1">Adicionar ao carrinho</button>
                 </div>
             </div>
         </div>
@@ -95,7 +95,7 @@
                 <strong id="total">R$ 0,00</strong>
             </div>
             <button id="btn-limpar" class="btn btn-outline-secondary w-100 mb-2">Limpar carrinho</button>
-            <button id="btn-finalizar" class="btn btn-cafe w-100">Finalizar pedido</button>
+            <button id="btn-finalizar" class="btn btn-brasa w-100">Finalizar pedido</button>
         </div>
     </div>
 
