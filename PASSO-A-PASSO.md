@@ -17,11 +17,11 @@ Abra http://localhost:3010
 
 ## 2) Hamburgueria
 - `index.html`: nome, textos do banner, botão e título trocados; removido um `<span>` solto no título "cardápio".
-- `style.css`: cores trocadas (vermelho ketchup, mostarda, creme) e banner em degradê, sem foto de café.
-- `app.js`: 8 produtos novos (lanches, porções e bebidas) com preços.
-- `app.js` + `style.css`: imagens provisórias são emoji em um quadrado mostarda (no card, modal e carrinho).
+- `style.css`: cores trocadas (vermelho ketchup, mostarda, creme) e banner sem a foto de café (hoje com a foto da hamburgueria, veja "Extras").
+- `app.js`: 8 produtos novos (lanches, porções e bebidas) com preços; depois o 9º (Cachorro Quente) foi acrescentado.
+- `app.js` + `style.css`: as imagens começaram como emoji em um quadrado mostarda (provisório); hoje os produtos usam fotos, veja "Extras".
 - `server.js`: banco renomeado para `hamburgueria.db` e mensagem do servidor atualizada.
-- `.gitignore`: ignora `node_modules/` e `*.db`.
+- `.gitignore`: ignora `node_modules/` e `*.db` (e também `*.md`, linha acrescentada depois; o `PASSO-A-PASSO.md` continua no repositório).
 
 ## Ajustes depois da revisão
 - `public/`: `index.html`, `app.js` e `style.css` foram para essa pasta, e o servidor só serve ela (antes dava para baixar `server.js` e o banco).
@@ -36,18 +36,23 @@ Abra http://localhost:3010
 - Correção: `campoObservacao.ariaValueMax` era um erro de digitação; o certo é `campoObservacao.value`.
 
 ## 3) Bônus: pedido pelo WhatsApp
-- `app.js`: constante `WHATSAPP_NUMERO` no topo (só dígitos, com 55 + DDD). **Hoje é um número de exemplo.**
+- `app.js`: constante `WHATSAPP_NUMERO` no topo (só dígitos, com 55 + DDD). Troque pelo número da loja.
 - `app.js`: "Finalizar pedido" monta a mensagem (quantidade, produto, valor, total) e abre `wa.me` com ela.
 - Depois de abrir o WhatsApp, o carrinho é limpo.
 
 ## Como testei
 Abri o site com um navegador automático: antes da correção o modal dava erro; depois abre, adiciona ao carrinho, e a mensagem do WhatsApp sai assim:
 ```
+Olá! Quero fazer um pedido:
+
 2x Cheese Bacon - R$ 56,00
 1x Batata Frita - R$ 14,00
+
 *Total: R$ 70,00*
+Observação: sem cebola
 ```
 (O WhatsApp em si não abriu no teste porque a rede da máquina bloqueia o `wa.me`.)
 
 ## Pendências
-- Trocar o número `WHATSAPP_NUMERO` e o nome da loja.
+- Conferir o número `WHATSAPP_NUMERO` e trocar o nome da loja ("Burger Brasa" é provisório).
+- Ideias futuras, fora do escopo: validar o preço no servidor e tratar erro ao salvar o carrinho.
